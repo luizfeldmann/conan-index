@@ -1,0 +1,69 @@
+on:
+  workflow_call:
+    inputs:
+      recipe-directory:
+        required: true
+        type: string
+      version-directory:
+        required: true
+        type: string
+      version-number:
+        required: true
+        type: string
+      conan-profile:
+        required: true
+        type: string
+  workflow_dispatch:
+    inputs:
+      recipe-directory:
+        required: true
+        type: string
+      version-directory:
+        required: true
+        type: string
+      version-number:
+        required: true
+        type: string
+      conan-profile:
+        required: true
+        type: string
+
+jobs:
+  build-debian-gcc:
+    name: ${{ inputs.recipe-directory }} / ${{ inputs.version-number }} / ${{ inputs.conan-profile }}
+    runs-on: ubuntu-latest
+
+    container:
+      image: debian:trixie
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: install dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            build-essential \
+            cmake \
+            python3 \
+            python3-pip \
+            python3-venv
+
+      - name: setup python
+        run: |
+          python3 -m venv venv
+          echo "$PWD/venv/bin" >> $GITHUB_PATH
+
+      - name: setup conan
+        run: |
+          pip install --upgrade pip
+          pip install conan
+          conan profile detect --force
+
+      - name: create package
+        working-directory: ${{ inputs.recipe-directory }}/${{ inputs.version-directory }}
+        env:
+          VERSION_NUMBER: ${{ inputs.version-number }}
+          CONAN_PROFILE: ${{ inputs.conan-profile }}
+          PROFILE_DIRECTORY: ${{ github.workspace }}/profiles
+        run: conan create . --build=missing --version="$VERSION_NUMBER" --profile="$PROFILE_DIRECTORY/$CONAN_PROFILE"

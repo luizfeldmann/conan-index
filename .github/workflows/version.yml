@@ -1,0 +1,79 @@
+name: Version
+run-name: ${{ inputs.recipe-directory }} / ${{ inputs.version-directory }} / ${{ inputs.version-number }}
+
+on:
+  # Called by PR workflow
+  workflow_call:
+    inputs:
+      recipe-directory:
+        description: Directory of the recipe to process
+        required: true
+        type: string
+      version-directory:
+        description: Directory containing the version recipe
+        required: true
+        type: string
+      version-number:
+        description: Recipe version number
+        required: true
+        type: string
+  # Called manually
+  workflow_dispatch:
+    inputs:
+      recipe-directory:
+        description: Directory of the recipe to process
+        required: true
+        type: string
+      version-directory:
+        description: Directory containing the version recipe
+        required: true
+        type: string
+      version-number:
+        description: Recipe version number
+        required: true
+        type: string
+
+jobs:
+  # Debian builds
+  build-debian-gcc:
+    name: ${{ inputs.recipe-directory }} / ${{ inputs.version-directory }} / ${{ inputs.version-number }} / ${{ matrix.conan-profile }}
+    strategy:
+      matrix:
+        conan-profile:
+          - debian-gcc-debug
+          - debian-gcc-release
+    uses: ./.github/workflows/build-debian-gcc.yml
+    with:
+      recipe-directory: ${{ inputs.recipe-directory }}
+      version-directory: ${{ inputs.version-directory }}
+      version-number: ${{ inputs.version-number }}
+      conan-profile: ${{ matrix.conan-profile }}
+
+  build-debian-llvm:
+    name: ${{ inputs.recipe-directory }} / ${{ inputs.version-directory }} / ${{ inputs.version-number }} / ${{ matrix.conan-profile }}
+    strategy:
+      matrix:
+        conan-profile:
+          - debian-llvm-debug
+          - debian-llvm-release
+    uses: ./.github/workflows/build-debian-llvm.yml
+    with:
+      recipe-directory: ${{ inputs.recipe-directory }}
+      version-directory: ${{ inputs.version-directory }}
+      version-number: ${{ inputs.version-number }}
+      conan-profile: ${{ matrix.conan-profile }}
+
+  # Windows builds
+  build-windows-msvc:
+    name: ${{ inputs.recipe-directory }} / ${{ inputs.version-directory }} / ${{ inputs.version-number }} / ${{ matrix.conan-profile }}
+    strategy:
+      matrix:
+        conan-profile:
+          - windows-msvc-debug
+          - windows-msvc-release
+    uses: ./.github/workflows/build-windows-msvc.yml
+    with:
+      recipe-directory: ${{ inputs.recipe-directory }}
+      version-directory: ${{ inputs.version-directory }}
+      version-number: ${{ inputs.version-number }}
+      conan-profile: ${{ matrix.conan-profile }}
