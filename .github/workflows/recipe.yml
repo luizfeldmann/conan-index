@@ -1,0 +1,58 @@
+name: Recipe
+run-name: ${{ inputs.recipe-directory }}
+
+on:
+  # Called by PR workflow on detected change to PR
+  workflow_call:
+    inputs:
+      recipe-directory:
+        description: Directory of the recipe to process
+        required: true
+        type: string
+  # Called manually
+  workflow_dispatch:
+    inputs:
+      recipe-directory:
+        description: Directory of the recipe to process
+        required: true
+        type: string
+
+jobs:
+  # Detect all versions of the recipe
+  inspect-versions:
+    runs-on: ubuntu-latest
+    outputs:
+      versions: ${{ steps.versions.outputs.versions }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # Inspect versions listed in config.yml
+      - name: inspect recipe versions
+        id: versions
+        env:
+          RECIPE_DIRECTORY: ${{ inputs.recipe-directory }}
+        run: |
+          {
+            echo "versions<<JSON_EOF"
+            yq -o=json -I=0 '.versions | to_entries | {"include": map({"version": .key, "folder": .value.folder})}' "$RECIPE_DIRECTORY/config.yml"
+            echo "JSON_EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Show version matrix
+        env:
+          VERSION_MATRIX: ${{ steps.versions.outputs.versions }}
+        run: |
+          echo "Version matrix: $VERSION_MATRIX"
+
+  # Build each version
+  build-versions:
+    name: ${{ inputs.recipe-directory }} / ${{ matrix.version }}
+    needs: inspect-versions
+    if: needs.inspect-versions.outputs.versions != '{"include":[]}'
+    strategy:
+      matrix: ${{ fromJSON(needs.inspect-versions.outputs.versions) }}
+    uses: ./.github/workflows/version.yml
+    with:
+      recipe-directory: ${{ inputs.recipe-directory }}
+      version-directory: ${{ matrix.folder }}
+      version-number: ${{ matrix.version }}

@@ -1,0 +1,47 @@
+# Trigger on pull request changing recipes
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  # Detect which recipes were changed
+  detect:
+    runs-on: ubuntu-latest
+
+    outputs:
+      recipes: ${{ steps.changed-recipes.outputs.all_changed_files }}
+
+    steps:
+      # Checkout with history
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      # List changed directories
+      - uses: tj-actions/changed-files@v45
+        id: changed-recipes
+        with:
+          base_sha: ${{ github.event.pull_request.base.sha }}
+          files: recipes/**
+          dir_names: true
+          dir_names_max_depth: 2
+          matrix: true
+
+      - name: show detected recipes
+        env:
+          RECIPES: ${{ steps.changed-recipes.outputs.all_changed_files }}
+        run: |
+          echo "Detected recipes: $RECIPES"
+
+  # Spawn a job for each changed recipe
+  recipe:
+    name: ${{ matrix.recipe-directory }}
+    needs: detect
+    if: needs.detect.outputs.recipes != '[]'
+    strategy:
+      matrix:
+        recipe-directory: ${{ fromJSON(needs.detect.outputs.recipes) }}
+    uses: ./.github/workflows/recipe.yml
+    with:
+      recipe-directory: ${{ matrix.recipe-directory }}
