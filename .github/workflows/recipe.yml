@@ -38,7 +38,7 @@ jobs:
             echo "JSON_EOF"
           } >> "$GITHUB_OUTPUT"
 
-      - name: Show version matrix
+      - name: show version matrix
         env:
           VERSION_MATRIX: ${{ steps.versions.outputs.versions }}
         run: |
