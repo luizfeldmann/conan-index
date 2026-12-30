@@ -1,0 +1,4 @@
+sources:
+  "1.0":
+    url: "https://github.com/iafonov/multipart-parser-c"
+    commit: "772639cf10db6d9f5a655ee9b7eb20b815fab396"
