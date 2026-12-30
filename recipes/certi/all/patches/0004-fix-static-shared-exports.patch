@@ -1,0 +1,109 @@
+diff --git a/include/certi.hh b/include/certi.hh
+index bd5c6af..7afec82 100644
+--- a/include/certi.hh
++++ b/include/certi.hh
+@@ -95,7 +95,9 @@
+     #endif
+ #endif
+ 
+-#if defined(CERTI_EXPORTS)
++#if defined(CERTI_STATIC)
++    #define CERTI_EXPORT
++#elif defined(CERTI_EXPORTS)
+     #define CERTI_EXPORT ANY_DLL_EXPORT
+ #else
+     #define CERTI_EXPORT ANY_DLL_IMPORT
+diff --git a/libCERTI/CMakeLists.txt b/libCERTI/CMakeLists.txt
+index e9db347..6af60af 100644
+--- a/libCERTI/CMakeLists.txt
++++ b/libCERTI/CMakeLists.txt
+@@ -202,6 +202,12 @@ ADD_LIBRARY(CERTI
+     ${CERTI_GENERATED_SRCS}    
+ )
+ 
++IF (BUILD_SHARED_LIBS)
++    TARGET_COMPILE_DEFINITIONS(CERTI PRIVATE CERTI_EXPORTS)
++ELSE ()
++    TARGET_COMPILE_DEFINITIONS(CERTI PUBLIC CERTI_STATIC)
++ENDIF ()
++
+ SET_TARGET_PROPERTIES(CERTI PROPERTIES PROJECT_LABEL LibCERTI)
+ 
+ TARGET_LINK_LIBRARIES(CERTI
+diff --git a/libHLA/CMakeLists.txt b/libHLA/CMakeLists.txt
+index ea3b7c7..93b8f07 100644
+--- a/libHLA/CMakeLists.txt
++++ b/libHLA/CMakeLists.txt
+@@ -117,6 +117,12 @@ ADD_LIBRARY(HLA
+     ${LIBHLA_EXPORTED_INCLUDES}
+ )
+ 
++IF (BUILD_SHARED_LIBS)
++    TARGET_COMPILE_DEFINITIONS(HLA PRIVATE HLA_EXPORTS)
++ELSE ()
++    TARGET_COMPILE_DEFINITIONS(HLA PUBLIC HLA_STATIC)
++ENDIF ()
++
+ IF (HAVE_POSIX_CLOCK)
+     IF(RT_LIBRARY)
+        TARGET_LINK_LIBRARIES(HLA ${RT_LIBRARY})
+diff --git a/libHLA/MsgBuffer.h b/libHLA/MsgBuffer.h
+index c6f0ad3..a58f3ef 100644
+--- a/libHLA/MsgBuffer.h
++++ b/libHLA/MsgBuffer.h
+@@ -55,7 +55,9 @@ typedef short int         int_least16_t;
+     #endif
+ #endif
+ 
+-#if defined(HLA_EXPORTS)
++#if defined(HLA_STATIC)
++    #define MB_EXPORT
++#elif defined(HLA_EXPORTS)
+     #define MB_EXPORT ANY_DLL_EXPORT
+ #else
+     #define MB_EXPORT ANY_DLL_IMPORT
+diff --git a/libHLA/PMurHash.h b/libHLA/PMurHash.h
+index 4a67ba5..3cf041a 100644
+--- a/libHLA/PMurHash.h
++++ b/libHLA/PMurHash.h
+@@ -64,7 +64,9 @@
+     #endif
+ #endif
+ 
+-#if defined(HLA_EXPORTS)
++#if defined(HLA_STATIC)
++    #define HLA_EXPORT
++#elif defined(HLA_EXPORTS)
+     #define HLA_EXPORT ANY_DLL_EXPORT
+ #else
+     #define HLA_EXPORT ANY_DLL_IMPORT
+diff --git a/libHLA/libhla.hh b/libHLA/libhla.hh
+index 52d9c42..5ab3601 100644
+--- a/libHLA/libhla.hh
++++ b/libHLA/libhla.hh
+@@ -56,7 +56,9 @@ typedef short int         int_least16_t;
+     #endif
+ #endif
+ 
+-#if defined(HLA_EXPORTS)
++#if defined(HLA_STATIC)
++    #define HLA_EXPORT
++#elif defined(HLA_EXPORTS)
+     #define HLA_EXPORT ANY_DLL_EXPORT
+ #else
+     #define HLA_EXPORT ANY_DLL_IMPORT
+diff --git a/libHLA/sha1.h b/libHLA/sha1.h
+index 55da2dd..86960d5 100644
+--- a/libHLA/sha1.h
++++ b/libHLA/sha1.h
+@@ -51,7 +51,9 @@ typedef short int         int_least16_t;
+     #endif
+ #endif
+ 
+-#if defined(HLA_EXPORTS)
++#if defined(HLA_STATIC)
++    #define HLA_EXPORT
++#elif defined(HLA_EXPORTS)
+     #define HLA_EXPORT ANY_DLL_EXPORT
+ #else
+     #define HLA_EXPORT ANY_DLL_IMPORT

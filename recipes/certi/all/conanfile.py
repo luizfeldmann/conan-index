@@ -75,6 +75,9 @@ class CertiRecipe(ConanFile):
         cmake.install()
 
     def package_info(self):
+        if not self.options.shared:
+            self.cpp_info.defines = ["CERTI_STATIC", "HLA_STATIC"]
+
         self.cpp_info.libs = [
             "RTI-NG",
             "RTI1516",

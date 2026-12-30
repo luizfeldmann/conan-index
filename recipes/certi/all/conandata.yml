@@ -10,3 +10,5 @@ patches:
       patch_description: "Remove the unavailable POSIX header from the Windows shared-memory source"
     - patch_file: "patches/0003-find-winflexbison-executables.patch"
       patch_description: "Find WinFlexBison executable names on Windows"
+    - patch_file: "patches/0004-fix-static-shared-exports.patch"
+      patch_description: "Use correct export annotations for static and shared libraries on Windows"
