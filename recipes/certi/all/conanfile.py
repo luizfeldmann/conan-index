@@ -33,8 +33,11 @@ class CertiRecipe(ConanFile):
             self.options.rm_safe("fPIC")
 
     def build_requirements(self):
-        self.tool_requires("bison/3.8.2")
-        self.tool_requires("flex/2.6.4")
+        if self.settings.os == "Windows":
+            self.tool_requires("winflexbison/2.5.25")
+        else:
+            self.tool_requires("bison/3.8.2")
+            self.tool_requires("flex/2.6.4")
 
     def layout(self):
         cmake_layout(self)

@@ -8,3 +8,5 @@ patches:
       patch_description: "Make the test and example targets optional"
     - patch_file: "patches/0002-remove-unavailable-unistd-header.patch"
       patch_description: "Remove the unavailable POSIX header from the Windows shared-memory source"
+    - patch_file: "patches/0003-find-winflexbison-executables.patch"
+      patch_description: "Find WinFlexBison executable names on Windows"

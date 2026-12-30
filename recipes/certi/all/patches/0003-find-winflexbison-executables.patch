@@ -1,0 +1,34 @@
+diff --git a/scripts/FindLexYacc.cmake b/scripts/FindLexYacc.cmake
+index f82706a..542c018 100644
+--- a/scripts/FindLexYacc.cmake
++++ b/scripts/FindLexYacc.cmake
+@@ -9,12 +9,12 @@ ENDIF(WIN32)
+ MESSAGE(STATUS "Looking for lex...")
+ # FIND_PROGRAM twice using NO_DEFAULT_PATH on first shot
+ FIND_PROGRAM(LEX_PROGRAM 
+-  NAMES flex lex
++  NAMES win_flex flex lex
+   PATHS ${PATH_DIR}
+   NO_DEFAULT_PATH 
+   DOC "A lex-compatible lexer generator")
+ FIND_PROGRAM(LEX_PROGRAM 
+-  NAMES flex lex
++  NAMES win_flex flex lex
+   PATHS ${PATH_DIR}
+   DOC "A lex-compatible lexer generator")
+ 
+@@ -29,12 +29,12 @@ ENDIF (LEX_PROGRAM)
+ MESSAGE(STATUS "Looking for yacc...")
+ # FIND_PROGRAM twice using NO_DEFAULT_PATH on first shot
+ FIND_PROGRAM(YACC_PROGRAM 
+-  NAMES bison yacc yacc.bison 
++  NAMES win_bison bison yacc yacc.bison
+   PATHS ${PATH_DIR}
+   NO_DEFAULT_PATH
+   DOC "A yacc-compatible parser generator")
+ FIND_PROGRAM(YACC_PROGRAM 
+-  NAMES bison yacc yacc.bison 
++  NAMES win_bison bison yacc yacc.bison
+   PATHS ${PATH_DIR}
+   DOC "A yacc-compatible parser generator")
+   
