@@ -10,7 +10,7 @@ class helloRecipe(ConanFile):
     # Optional metadata
     license = "MIT"
     description = "sanity lib for conan tests"
-    topics = ("hello", "world", "test")
+    topics = ("hello", "world", "test", "recipe")
 
     # Binary configuration
     settings = "os", "compiler", "build_type", "arch"
