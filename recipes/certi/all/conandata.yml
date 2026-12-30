@@ -1,0 +1,8 @@
+sources:
+  "3.5.1":
+    url: "https://github.com/etopzone/CERTI/archive/refs/tags/CERTI-3_5_1.zip"
+    sha256: "a9fdc7d88df572e905f332d111bb366781d156e8179c32a19820dbdace23aa68"
+patches:
+  "3.5.1":
+    - patch_file: "patches/0001-add-build-testing-option.patch"
+      patch_description: "Make the test and example targets optional"

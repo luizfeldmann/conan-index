@@ -1,0 +1,15 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -509,7 +509,10 @@ add_subdirectory( libCERTI )
+ add_subdirectory( RTIG )
+ add_subdirectory( RTIA )
+ add_subdirectory( libRTI )
+-add_subdirectory( test )
++option(BUILD_TESTING "Build CERTI test and example targets" ON)
++if(BUILD_TESTING)
++    add_subdirectory( test )
++endif()
+ add_subdirectory( doc )
+ add_subdirectory( scripts )
+ add_subdirectory( xml )
