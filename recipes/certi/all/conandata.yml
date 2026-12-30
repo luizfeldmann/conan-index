@@ -1,0 +1,14 @@
+sources:
+  "3.5.1":
+    url: "https://github.com/etopzone/CERTI/archive/refs/tags/CERTI-3_5_1.zip"
+    sha256: "a9fdc7d88df572e905f332d111bb366781d156e8179c32a19820dbdace23aa68"
+patches:
+  "3.5.1":
+    - patch_file: "patches/0001-add-build-testing-option.patch"
+      patch_description: "Make the test and example targets optional"
+    - patch_file: "patches/0002-remove-unavailable-unistd-header.patch"
+      patch_description: "Remove the unavailable POSIX header from the Windows shared-memory source"
+    - patch_file: "patches/0003-find-winflexbison-executables.patch"
+      patch_description: "Find WinFlexBison executable names on Windows"
+    - patch_file: "patches/0004-fix-static-shared-exports.patch"
+      patch_description: "Use correct export annotations for static and shared libraries on Windows"

@@ -1,0 +1,10 @@
+diff --git a/libHLA/SHMWin32.cc b/libHLA/SHMWin32.cc
+--- a/libHLA/SHMWin32.cc
++++ b/libHLA/SHMWin32.cc
+@@ -6,6 +6,5 @@
+ // Others Systems includes
+ #include <stdio.h>
+-#include <unistd.h>
+ #include <stdlib.h>
+ #include <iostream>
+ #include <string>
