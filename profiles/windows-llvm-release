@@ -1,0 +1,12 @@
+include(default)
+
+[settings]
+build_type=Release
+compiler=clang
+compiler.version=20
+compiler.runtime=static
+compiler.runtime_type=Release
+compiler.runtime_version=v144
+
+[conf]
+tools.build:compiler_executables = {"c": "clang.exe", "cpp": "clang++.exe"}

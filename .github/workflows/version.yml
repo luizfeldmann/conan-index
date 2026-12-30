@@ -77,3 +77,18 @@ jobs:
       version-directory: ${{ inputs.version-directory }}
       version-number: ${{ inputs.version-number }}
       conan-profile: ${{ matrix.conan-profile }}
+
+  # Windows builds
+  build-windows-llvm:
+    name: ${{ inputs.recipe-directory }} / ${{ inputs.version-directory }} / ${{ inputs.version-number }} / ${{ matrix.conan-profile }}
+    strategy:
+      matrix:
+        conan-profile:
+          - windows-llvm-debug
+          - windows-llvm-release
+    uses: ./.github/workflows/build-windows-llvm.yml
+    with:
+      recipe-directory: ${{ inputs.recipe-directory }}
+      version-directory: ${{ inputs.version-directory }}
+      version-number: ${{ inputs.version-number }}
+      conan-profile: ${{ matrix.conan-profile }}

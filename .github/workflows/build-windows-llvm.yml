@@ -1,0 +1,53 @@
+on:
+  workflow_call:
+    inputs:
+      recipe-directory:
+        required: true
+        type: string
+      version-directory:
+        required: true
+        type: string
+      version-number:
+        required: true
+        type: string
+      conan-profile:
+        required: true
+        type: string
+  workflow_dispatch:
+    inputs:
+      recipe-directory:
+        required: true
+        type: string
+      version-directory:
+        required: true
+        type: string
+      version-number:
+        required: true
+        type: string
+      conan-profile:
+        required: true
+        type: string
+
+jobs:
+  build-windows-llvm:
+    name: ${{ inputs.recipe-directory }} / ${{ inputs.version-number }} / ${{ inputs.conan-profile }}
+    runs-on: windows-2022
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: setup conan
+        run: |
+          pip install --upgrade pip
+          pip install conan
+          conan profile detect --force
+
+      - name: create package
+        working-directory: ${{ inputs.recipe-directory }}/${{ inputs.version-directory }}
+        env:
+          VERSION_NUMBER: ${{ inputs.version-number }}
+          CONAN_PROFILE: ${{ inputs.conan-profile }}
+          PROFILE_DIRECTORY: ${{ github.workspace }}/profiles
+        run: |
+          $profile = Join-Path $env:PROFILE_DIRECTORY $env:CONAN_PROFILE
+          conan create . --build=missing "--version=$env:VERSION_NUMBER" "--profile=$profile"
