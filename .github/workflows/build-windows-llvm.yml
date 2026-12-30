@@ -13,6 +13,10 @@ on:
       conan-profile:
         required: true
         type: string
+      option-shared:
+        description: Optional shared option (True or False)
+        required: false
+        type: string
   workflow_dispatch:
     inputs:
       recipe-directory:
@@ -26,6 +30,10 @@ on:
         type: string
       conan-profile:
         required: true
+        type: string
+      option-shared:
+        description: Optional shared option (True or False)
+        required: false
         type: string
 
 jobs:
@@ -47,7 +55,12 @@ jobs:
         env:
           VERSION_NUMBER: ${{ inputs.version-number }}
           CONAN_PROFILE: ${{ inputs.conan-profile }}
+          CONAN_SHARED: ${{ inputs.option-shared && format('--options=shared={0}', inputs.option-shared) || '' }}
           PROFILE_DIRECTORY: ${{ github.workspace }}/profiles
         run: |
           $profile = Join-Path $env:PROFILE_DIRECTORY $env:CONAN_PROFILE
-          conan create . --build=missing "--version=$env:VERSION_NUMBER" "--profile=$profile"
+          $arguments = @("--build=missing", "--version=$env:VERSION_NUMBER", "--profile=$profile")
+          if (-not [string]::IsNullOrEmpty($env:CONAN_SHARED)) {
+            $arguments += $env:CONAN_SHARED
+          }
+          conan create . @arguments
